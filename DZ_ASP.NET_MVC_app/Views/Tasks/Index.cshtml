@@ -1,0 +1,89 @@
+﻿@model List<TodoApp.Models.Task>
+
+@{
+    ViewData["Title"] = "Список завдань";
+}
+
+<style>
+    .table-container {
+        margin-top: 20px;
+    }
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .table th, .table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    .table th {
+        background-color: #f2f2f2;
+    }
+    .btn {
+        margin-right: 5px;
+        cursor: pointer;
+    }
+    .filter-sort-links a {
+        margin-right: 15px;
+    }
+</style>
+
+<h1>Список завдань</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Створити нове завдання</a>
+    <a asp-action="DownloadTasks" class="btn btn-secondary">Завантажити список</a>
+    <a asp-action="GetTasksJson" class="btn btn-info">Отримати JSON</a>
+</p>
+
+<div class="filter-sort-links">
+    <h4>Фільтри та сортування:</h4>
+    <span>Фільтр за статусом:</span>
+    <a asp-action="Index" asp-route-status="all">Усі</a> | 
+    <a asp-action="Index" asp-route-status="completed">Виконані</a> | 
+    <a asp-action="Index" asp-route-status="pending">Невиконані</a>
+    
+    <span style="margin-left: 20px;">Сортування за датою:</span>
+    <a asp-action="Index" asp-route-sort="asc">За зростанням</a> | 
+    <a asp-action="Index" asp-route-sort="desc">За спаданням</a>
+</div>
+
+<hr />
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.FirstOrDefault().Title)</th>
+                <th>@Html.DisplayNameFor(model => model.FirstOrDefault().Description)</th>
+                <th>@Html.DisplayNameFor(model => model.FirstOrDefault().IsCompleted)</th>
+                <th>@Html.DisplayNameFor(model => model.FirstOrDefault().CreatedAt)</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                    <td>@(item.IsCompleted ? "Так" : "Ні")</td>
+                    <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Деталі</a>
+                        @if (!item.IsCompleted)
+                        {
+                            <form asp-action="Complete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Виконано</button>
+                            </form>
+                        }
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

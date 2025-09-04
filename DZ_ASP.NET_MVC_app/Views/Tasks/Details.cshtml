@@ -1,0 +1,36 @@
+﻿@model TodoApp.Models.Task
+
+@{
+    ViewData["Title"] = "Деталі завдання";
+}
+
+<style>
+    .details-container {
+        margin-top: 20px;
+    }
+    .details-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    .details-list li {
+        margin-bottom: 10px;
+    }
+    .details-list .label {
+        font-weight: bold;
+    }
+</style>
+
+<h1>Деталі завдання</h1>
+
+<hr />
+<div class="details-container">
+    <ul class="details-list">
+        <li><span class="label">Заголовок:</span> @Html.DisplayFor(model => model.Title)</li>
+        <li><span class="label">Опис:</span> @Html.DisplayFor(model => model.Description)</li>
+        <li><span class="label">Виконано:</span> @(Model.IsCompleted ? "Так" : "Ні")</li>
+        <li><span class="label">Створено:</span> @Html.DisplayFor(model => model.CreatedAt)</li>
+    </ul>
+</div>
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Повернутися до списку</a>
+</div>
